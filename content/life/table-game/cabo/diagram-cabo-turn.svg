@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 760" role="img" aria-label="CABO 一个回合的流程：轮到自己三选一，三条分支各自行动后换下一位玩家，牌库耗尽或喊停后本轮结束算分">
+  <style>
+    .panel { fill: #ffffff; }
+    .ink { fill: #1f2937; }
+    .muted { fill: #6b7280; }
+    .line { stroke: #d1d5db; }
+    .card { fill: #f9fafb; stroke: #cbd5e1; }
+    .peek { fill: #ccfbf1; stroke: #2dd4bf; }
+    .spy { fill: #dbeafe; stroke: #60a5fa; }
+    .king { fill: #fee2e2; stroke: #f87171; }
+    .zero { fill: #fef3c7; stroke: #f59e0b; }
+    .arw { fill: #9ca3af; }
+    .edge { stroke: #9ca3af; stroke-width: 2; fill: none; }
+    text { font-family: "Noto Sans SC", "PingFang SC", sans-serif; }
+    @media (prefers-color-scheme: dark) {
+      .panel { fill: #181c24; }
+      .ink { fill: #e5e7eb; }
+      .muted { fill: #9ca3af; }
+      .line { stroke: #374151; }
+      .card { fill: #232936; stroke: #4b5563; }
+      .peek { fill: #11423f; stroke: #2dd4bf; }
+      .spy { fill: #17304f; stroke: #60a5fa; }
+      .king { fill: #4a1f1f; stroke: #f87171; }
+      .zero { fill: #4a3611; stroke: #f59e0b; }
+      .arw { fill: #6b7280; }
+      .edge { stroke: #6b7280; }
+    }
+  </style>
+
+
+  <rect class="panel" width="1160" height="760" rx="12"/>
+
+  <g class="edge">
+    <path d="M580 108 V128 H205 V150"/>
+    <path d="M580 108 V150"/>
+    <path d="M580 108 V128 H955 V150"/>
+    <path d="M205 222 V246"/>
+    <path d="M205 318 V342"/>
+    <path d="M205 414 V438"/>
+    <path d="M580 222 V246"/>
+    <path d="M580 334 V358"/>
+    <path d="M955 222 V246"/>
+    <path d="M205 526 V592 H330"/>
+    <path d="M580 446 V560"/>
+    <path d="M580 624 V666"/>
+    <path d="M955 318 V702 H830"/>
+  </g>
+
+
+  <g class="arw">
+    <path class="arw" d="M198,138 212,138 205,150 z"/>
+    <path class="arw" d="M573,138 587,138 580,150 z"/>
+    <path class="arw" d="M948,138 962,138 955,150 z"/>
+    <path class="arw" d="M198,234 212,234 205,246 z"/>
+    <path class="arw" d="M198,330 212,330 205,342 z"/>
+    <path class="arw" d="M198,426 212,426 205,438 z"/>
+    <path class="arw" d="M573,234 587,234 580,246 z"/>
+    <path class="arw" d="M573,346 587,346 580,358 z"/>
+    <path class="arw" d="M948,234 962,234 955,246 z"/>
+    <path class="arw" d="M318,585 318,599 330,592 z"/>
+    <path class="arw" d="M573,548 587,548 580,560 z"/>
+    <path class="arw" d="M573,654 587,654 580,666 z"/>
+    <path class="arw" d="M842,695 842,709 830,702 z"/>
+  </g>
+  <rect class="card" x="390" y="44" width="380" height="64" rx="10"/>
+  <text class="ink" x="580" y="82" text-anchor="middle" font-size="22" font-weight="600">轮到自己，三选一</text>
+
+  <rect class="peek" x="40" y="150" width="330" height="72" rx="10"/>
+  <text class="ink" x="205" y="180" text-anchor="middle" font-size="20" font-weight="600">摸牌库顶一张</text>
+  <text class="muted" x="205" y="205" text-anchor="middle" font-size="15">只有自己看见</text>
+
+  <rect class="card" x="40" y="246" width="330" height="72" rx="10"/>
+  <text class="ink" x="205" y="276" text-anchor="middle" font-size="20">弃掉它</text>
+  <text class="muted" x="205" y="301" text-anchor="middle" font-size="15">若带能力，此时可发动</text>
+
+  <rect class="card" x="40" y="342" width="330" height="72" rx="10"/>
+  <text class="ink" x="205" y="372" text-anchor="middle" font-size="20">或换掉自己一张</text>
+  <text class="muted" x="205" y="397" text-anchor="middle" font-size="15">多张时须数字相同</text>
+
+  <rect class="card" x="40" y="438" width="330" height="88" rx="10"/>
+  <text class="ink" x="205" y="470" text-anchor="middle" font-size="18">换牌时：换出的牌明置弃牌堆</text>
+  <text class="muted" x="205" y="497" text-anchor="middle" font-size="15">新牌盖着放回原位</text>
+
+  <rect class="spy" x="415" y="150" width="330" height="72" rx="10"/>
+  <text class="ink" x="580" y="180" text-anchor="middle" font-size="20" font-weight="600">拿弃牌堆顶一张</text>
+  <text class="muted" x="580" y="205" text-anchor="middle" font-size="15">人人看得见的那张</text>
+
+  <rect class="card" x="415" y="246" width="330" height="88" rx="10"/>
+  <text class="ink" x="580" y="278" text-anchor="middle" font-size="20">必须用它换牌</text>
+  <text class="muted" x="580" y="305" text-anchor="middle" font-size="15">可换一张或多张同值牌</text>
+
+  <rect class="card" x="415" y="358" width="330" height="88" rx="10"/>
+  <text class="ink" x="580" y="390" text-anchor="middle" font-size="18">换出的牌明置进弃牌堆</text>
+  <text class="muted" x="580" y="417" text-anchor="middle" font-size="15">新牌明着放回原位</text>
+
+  <rect class="king" x="790" y="150" width="330" height="72" rx="10"/>
+  <text class="ink" x="955" y="180" text-anchor="middle" font-size="20" font-weight="600">喊 CABO</text>
+  <text class="muted" x="955" y="205" text-anchor="middle" font-size="15">本轮进入收尾</text>
+
+  <rect class="card" x="790" y="246" width="330" height="72" rx="10"/>
+  <text class="ink" x="955" y="276" text-anchor="middle" font-size="20">其余玩家各再行动一次</text>
+  <text class="muted" x="955" y="301" text-anchor="middle" font-size="15">之后不再有新回合</text>
+
+  <rect class="card" x="330" y="560" width="500" height="64" rx="10"/>
+  <text class="ink" x="580" y="598" text-anchor="middle" font-size="20" font-weight="600">换下一位玩家</text>
+
+  <rect class="zero" x="330" y="666" width="500" height="72" rx="10"/>
+  <text class="ink" x="580" y="696" text-anchor="middle" font-size="20" font-weight="600">本轮结束，全部翻开算分</text>
+  <text class="muted" x="580" y="721" text-anchor="middle" font-size="15">牌库被摸完时同样结束</text>
+</svg>

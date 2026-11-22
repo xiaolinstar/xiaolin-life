@@ -70,3 +70,9 @@ static/assets/images/**
 docs/wechat/*
 !docs/wechat/screen-review-template.html
 !docs/wechat/.gitkeep
+
+# AIGC 出图母本（高清原图留在本机，站点用压缩后的 featured.*）
+vibe_images/
+
+# 公众号等平台的本地导出物（一次性粘贴产物，不入仓）
+exports/

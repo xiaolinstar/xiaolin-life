@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 320" role="img" aria-label="CABO 一副牌：点数 0 到 13 的张数分布与三类功能牌">
+  <style>
+    .panel { fill: #ffffff; }
+    .ink { fill: #1f2937; }
+    .muted { fill: #6b7280; }
+    .line { stroke: #d1d5db; }
+    .card { fill: #f9fafb; stroke: #cbd5e1; }
+    .normal { fill: #f3f4f6; stroke: #d1d5db; }
+    .peek { fill: #ccfbf1; stroke: #2dd4bf; }
+    .spy { fill: #dbeafe; stroke: #60a5fa; }
+    .swap { fill: #ede9fe; stroke: #a78bfa; }
+    .zero { fill: #fef3c7; stroke: #f59e0b; }
+    .king { fill: #fee2e2; stroke: #f87171; }
+    .band-peek { stroke: #14b8a6; }
+    .band-spy { stroke: #3b82f6; }
+    .band-swap { stroke: #8b5cf6; }
+    text { font-family: "Noto Sans SC", "PingFang SC", sans-serif; }
+    @media (prefers-color-scheme: dark) {
+      .panel { fill: #181c24; }
+      .ink { fill: #e5e7eb; }
+      .muted { fill: #9ca3af; }
+      .line { stroke: #374151; }
+      .card { fill: #232936; stroke: #4b5563; }
+      .normal { fill: #2b3140; stroke: #4b5563; }
+      .peek { fill: #11423f; stroke: #2dd4bf; }
+      .spy { fill: #17304f; stroke: #60a5fa; }
+      .swap { fill: #2e2657; stroke: #a78bfa; }
+      .zero { fill: #4a3611; stroke: #f59e0b; }
+      .king { fill: #4a1f1f; stroke: #f87171; }
+    }
+  </style>
+
+  <rect class="panel" width="1160" height="320" rx="12"/>
+
+  <!-- 分组标签与横线 -->
+  <g stroke-width="1.5" fill="none">
+    <path class="band-peek" d="M585 88 v-10 h142 v10"/>
+    <path class="band-spy" d="M737 88 v-10 h142 v10"/>
+    <path class="band-swap" d="M889 88 v-10 h142 v10"/>
+  </g>
+  <g class="ink" font-size="15" font-weight="600" text-anchor="middle">
+    <text x="656" y="66">偷看</text>
+    <text x="808" y="66">间谍</text>
+    <text x="960" y="66">交换</text>
+  </g>
+  <g class="muted" font-size="14" text-anchor="middle">
+    <text x="86" y="66">找到 CABO</text>
+    <text x="352" y="66">普通数字牌</text>
+    <text x="1074" y="66">最重的牌</text>
+  </g>
+
+  <!-- 牌面 -->
+  <g stroke-width="1.5">
+    <rect class="zero" x="53" y="96" width="66" height="104" rx="9"/>
+    <rect class="normal" x="129" y="96" width="66" height="104" rx="9"/>
+    <rect class="normal" x="205" y="96" width="66" height="104" rx="9"/>
+    <rect class="normal" x="281" y="96" width="66" height="104" rx="9"/>
+    <rect class="normal" x="357" y="96" width="66" height="104" rx="9"/>
+    <rect class="normal" x="433" y="96" width="66" height="104" rx="9"/>
+    <rect class="normal" x="509" y="96" width="66" height="104" rx="9"/>
+    <rect class="peek" x="585" y="96" width="66" height="104" rx="9"/>
+    <rect class="peek" x="661" y="96" width="66" height="104" rx="9"/>
+    <rect class="spy" x="737" y="96" width="66" height="104" rx="9"/>
+    <rect class="spy" x="813" y="96" width="66" height="104" rx="9"/>
+    <rect class="swap" x="889" y="96" width="66" height="104" rx="9"/>
+    <rect class="swap" x="965" y="96" width="66" height="104" rx="9"/>
+    <rect class="king" x="1041" y="96" width="66" height="104" rx="9"/>
+  </g>
+
+  <g class="muted" font-size="13" text-anchor="start">
+    <text x="60" y="118">0</text>
+    <text x="136" y="118">1</text>
+    <text x="212" y="118">2</text>
+    <text x="288" y="118">3</text>
+    <text x="364" y="118">4</text>
+    <text x="440" y="118">5</text>
+    <text x="516" y="118">6</text>
+    <text x="592" y="118">7</text>
+    <text x="668" y="118">8</text>
+    <text x="744" y="118">9</text>
+    <text x="814" y="118">10</text>
+    <text x="890" y="118">11</text>
+    <text x="966" y="118">12</text>
+    <text x="1042" y="118">13</text>
+  </g>
+
+  <g class="ink" font-size="30" font-weight="700" text-anchor="middle">
+    <text x="86" y="166">0</text>
+    <text x="162" y="166">1</text>
+    <text x="238" y="166">2</text>
+    <text x="314" y="166">3</text>
+    <text x="390" y="166">4</text>
+    <text x="466" y="166">5</text>
+    <text x="542" y="166">6</text>
+    <text x="618" y="166">7</text>
+    <text x="694" y="166">8</text>
+    <text x="770" y="166">9</text>
+    <text x="846" y="166">10</text>
+    <text x="922" y="166">11</text>
+    <text x="998" y="166">12</text>
+    <text x="1074" y="166">13</text>
+  </g>
+
+  <g class="muted" font-size="12" text-anchor="middle">
+    <text x="86" y="188">唯一 0 分</text>
+    <text x="618" y="188">PEEK</text>
+    <text x="694" y="188">PEEK</text>
+    <text x="770" y="188">SPY</text>
+    <text x="846" y="188">SPY</text>
+    <text x="922" y="188">SWAP</text>
+    <text x="998" y="188">SWAP</text>
+  </g>
+
+  <!-- 张数 -->
+  <g class="ink" font-size="15" font-weight="600" text-anchor="middle">
+    <text x="86" y="222">2 张</text>
+    <text x="162" y="222">4</text>
+    <text x="238" y="222">4</text>
+    <text x="314" y="222">4</text>
+    <text x="390" y="222">4</text>
+    <text x="466" y="222">4</text>
+    <text x="542" y="222">4</text>
+    <text x="618" y="222">4</text>
+    <text x="694" y="222">4</text>
+    <text x="770" y="222">4</text>
+    <text x="846" y="222">4</text>
+    <text x="922" y="222">4</text>
+    <text x="998" y="222">4</text>
+    <text x="1074" y="222">2 张</text>
+  </g>
+
+  <line class="line" x1="53" y1="244" x2="1107" y2="244" stroke-width="1"/>
+  <g class="muted" font-size="14">
+    <text x="53" y="270">牌面数字既是计分点数，也是你离 CABO 的距离：越接近 0 越好，共 52 张。</text>
+    <text x="53" y="294">7／8 看自己的暗牌 · 9／10 看别人的暗牌 · 11／12 与别人盲换一张</text>
+  </g>
+</svg>

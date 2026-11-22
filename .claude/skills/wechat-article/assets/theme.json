@@ -1,0 +1,27 @@
+{
+  "name": "docs-blue-gray",
+  "source": "xiaolin-docs/scripts/render-wechat.mjs (2026-11-22 snapshot)",
+  "styles": {
+    "p": "margin:0 0 15px;font-size:15px;line-height:1.8;color:#333;text-align:left;word-wrap:break-word;",
+    "h2": "width:100%;max-width:320px;margin:26px auto 16px;text-align:center;",
+    "h3": "margin:20px 0 10px;font-size:15px;line-height:1.6;font-weight:700;color:#334e68;text-align:left;",
+    "ul": "margin:0 0 15px;padding-left:24px;font-size:15px;line-height:1.8;color:#333;",
+    "ol": "margin:0 0 15px;padding-left:28px;font-size:15px;line-height:1.8;color:#333;list-style-type:decimal;list-style-position:outside;",
+    "li": "margin:0 0 8px;line-height:1.8;",
+    "strong": "font-weight:700;color:#222;",
+    "table": "box-sizing:border-box;width:100%;max-width:100%;table-layout:fixed;border-collapse:collapse;margin:16px 0;font-size:14px;line-height:1.7;color:#333;",
+    "th": "box-sizing:border-box;border:1px solid #dce2e8;padding:8px;text-align:left;vertical-align:top;background:#f3f5f7;font-size:14px;line-height:1.7;font-weight:700;overflow-wrap:anywhere;",
+    "td": "box-sizing:border-box;border:1px solid #dce2e8;padding:8px;text-align:left;vertical-align:top;background:#fff;font-size:14px;line-height:1.7;overflow-wrap:anywhere;",
+    "code": "font-family:Menlo,Consolas,monospace;font-size:14px;line-height:inherit;color:#334e68;background:#f3f4f5;padding:0 3px;border-radius:3px;white-space:normal;word-break:normal;overflow-wrap:anywhere;",
+    "codeBlock": "box-sizing:border-box;max-width:100%;margin:16px 0;padding:12px 10px;background:#f7f7f7;border:0;text-align:left;font-family:Menlo,Consolas,monospace;font-size:13px;line-height:1.6;color:#333;white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere;tab-size:2;",
+    "codeContent": "font-family:Menlo,Consolas,monospace;font-size:13px;line-height:1.6;color:#333;white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere;tab-size:2;",
+    "img": "display:block;box-sizing:border-box;width:100%;max-width:100%;height:auto;margin:16px auto 6px;",
+    "caption": "display:block;font-size:13px;line-height:1.6;color:#666;text-align:center;margin:0 0 16px;",
+    "blockquote": "margin:16px 0;padding:0 0 0 12px;border-left:3px solid #b8c6cf;color:#666;",
+    "hr": "border:0;border-top:1px solid #dce2e8;margin:16px 0;",
+    "em": "font-style:italic;",
+    "s": "text-decoration:line-through;",
+    "a": "color:#576b95;word-break:break-all;",
+    "section": "font-family:PingFang SC,Microsoft YaHei,sans-serif;font-size:15px;line-height:1.8;color:#333;text-align:left;"
+  }
+}
