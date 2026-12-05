@@ -4,6 +4,7 @@ description: "经典扑克牌升级游戏"
 date: 2025-05-21
 draft: false
 showTableOfContents: true
+summary: "4 人两两搭档、逐级打牌的扑克游戏，也是掼蛋的来源之一。"
 featureimage: "https://media.xiaolin.fun/life/img-upgrade/guandan.jpg"
 build:
   publishResources: false

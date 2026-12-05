@@ -4,6 +4,7 @@ description: "起源于江苏的扑克牌游戏"
 date: 2025-05-21
 draft: false
 showTableOfContents: true
+summary: "4 人对家搭档的扑克升级游戏，先打过 A 的一方获胜。"
 featureimage: "https://media.xiaolin.fun/life/img-table-game-guandan/joker.webp"
 build:
   publishResources: false
