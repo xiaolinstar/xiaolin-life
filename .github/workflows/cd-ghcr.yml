@@ -24,6 +24,10 @@ on:
 env:
   SERVER_DIR: ~/AgentProjects/xiaolin-life
 
+permissions:
+  contents: read
+  packages: read
+
 jobs:
   deploy:
     if: >-
@@ -40,6 +44,8 @@ jobs:
       # 121 production sits behind xiaolin-gateway; auto CD must not grab 80/443.
       BACKEND_MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.backend_mode || 'behind-gateway' }}
       DEPLOY_SHA: ${{ inputs.deploy_sha || github.event.workflow_run.head_sha || github.sha }}
+      GHCR_USER: ${{ github.actor }}
+      GHCR_TOKEN: ${{ github.token }}
 
     steps:
       - name: Deploy matching configuration and image
@@ -49,7 +55,7 @@ jobs:
           username: ${{ secrets.SERVER_USER }}
           password: ${{ secrets.SERVER_PASSWORD }}
           command_timeout: 30m
-          envs: DEPLOY_SHA,BACKEND_MODE
+          envs: DEPLOY_SHA,BACKEND_MODE,GHCR_USER,GHCR_TOKEN
           script: |
             set -euo pipefail
             cd ${{ env.SERVER_DIR }}
@@ -73,7 +79,10 @@ jobs:
             if ! pull_with_retry "$image"; then
               official_image="ghcr.io/xiaolinstar/xiaolin-life:$WEBSITE_IMAGE_TAG"
               echo "Mirror unavailable; trying the official registry."
-              if ! pull_with_retry "$official_image"; then
+              registry_config=$(mktemp -d)
+              trap 'rm -rf "$registry_config"' EXIT
+              printf '%s' "$GHCR_TOKEN" | docker --config "$registry_config" login ghcr.io --username "$GHCR_USER" --password-stdin
+              if ! DOCKER_CONFIG="$registry_config" pull_with_retry "$official_image"; then
                 echo "Both registries failed; keeping the current container running." >&2
                 exit 1
               fi
