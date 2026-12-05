@@ -60,6 +60,11 @@
       "path": ".claude/skills/wechat-article",
       "sourceType": "project-local",
       "version": "0.2.0"
+    },
+    "film-stills": {
+      "path": ".claude/skills/film-stills",
+      "sourceType": "project-local",
+      "version": "0.1.0"
     }
   }
 }

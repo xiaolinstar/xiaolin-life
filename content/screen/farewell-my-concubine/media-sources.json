@@ -1,5 +1,5 @@
 {
-  "note": "本地预览，未上传 CDN。已撤下两张仅带英文字幕的 Kinolab 图。当前图注为作者分析，不等于电影对白。",
+  "note": "正文仅使用无水印、非 B 站来源图片；在用 11 张已上传 COS，CDN GET 与本地 SHA256 一致。待补场景与退选母本不上传；正文斜体图注为作者解读。",
   "images": [
     {
       "file": "gallery/04-bathing-conversation.jpg",
@@ -7,61 +7,128 @@
       "source_image": "https://www.kinolab.org/files/thumbnail/1786061698_03.jpg?0",
       "width": 716,
       "height": 348,
-      "subtitle": "保留原图；后两张自带英文字幕，未添加或翻译图片内文字"
-    },
-    {
-      "file": "gallery/07-farewell-to-shige.png",
-      "source_page": "https://www.bilibili.com/video/BV1dAf3Y2E9W/",
-      "source_type": "公开解说片段中保留原片对白的画面；未采用解说字幕画面",
-      "clip_second": 385,
-      "width": 1280,
-      "height": 640,
-      "scene": "小豆子离开时回望师哥，交代枕席下的钱",
-      "subtitle": "保留来源自带中英双语字幕；顶部水印区域已裁除，未另加字幕",
-      "crop": {
-        "left": 0,
-        "top": 80,
-        "right": 1280,
-        "bottom": 720,
-        "reason": "按作者要求裁掉顶部水印区域，保留人物与全部字幕"
-      },
-      "original_backup": "/tmp/concubine-original-stills/07-farewell-to-shige.png"
-    },
-    {
-      "file": "gallery/08-shitou-farewell.png",
-      "source_page": "https://www.bilibili.com/video/BV1dAf3Y2E9W/",
-      "source_type": "公开解说片段中保留原片对白的画面；未采用解说字幕画面",
-      "clip_second": 390,
-      "width": 1280,
-      "height": 640,
-      "scene": "小石头含泪让小豆子离开",
-      "subtitle": "保留来源自带中英双语字幕；顶部水印区域已裁除，未另加字幕",
-      "crop": {
-        "left": 0,
-        "top": 80,
-        "right": 1280,
-        "bottom": 720,
-        "reason": "按作者要求裁掉顶部水印区域，保留人物与全部字幕"
-      },
-      "original_backup": "/tmp/concubine-original-stills/08-shitou-farewell.png"
+      "subtitle": "保留原图；后两张自带英文字幕，未添加或翻译图片内文字",
+      "watermark_check": "已人工查看完整图片，未见平台、账号或网站叠加水印。",
+      "cdn_url": "https://media.xiaolin.fun/life/screen/farewell-my-concubine/04-bathing-conversation.jpg",
+      "cdn_status": "verified"
     },
     {
       "file": "gallery/09-douzi-watching-opera.png",
       "source_page": "https://www.duitang.com/blog/?id=775387290",
       "source_image": "https://a-ho-img.dtstatic.com/uploads/item/201706/29/20170629131849_xsyUF.png",
-      "subtitle": "原图原样保存，未另加字幕；小癞子的三帧组图为来源已拼接的电影截图"
+      "subtitle": "原图原样保存，未另加字幕；小癞子的三帧组图为来源已拼接的电影截图",
+      "watermark_check": "已人工查看完整图片，未见平台、账号或网站叠加水印。",
+      "cdn_url": "https://media.xiaolin.fun/life/screen/farewell-my-concubine/09-douzi-watching-opera.png",
+      "cdn_status": "verified"
     },
     {
       "file": "gallery/10-longing-to-be-a-star.png",
       "source_page": "https://www.duitang.com/blog/?id=911534172",
       "source_image": "https://a-ho-img.dtstatic.com/uploads/item/201804/11/20180411121336_jkcS8.png",
-      "subtitle": "原图原样保存，未另加字幕；小癞子的三帧组图为来源已拼接的电影截图"
+      "subtitle": "原图原样保存，未另加字幕；小癞子的三帧组图为来源已拼接的电影截图",
+      "watermark_check": "已人工查看完整图片，未见平台、账号或网站叠加水印。",
+      "cdn_url": "https://media.xiaolin.fun/life/screen/farewell-my-concubine/10-longing-to-be-a-star.png",
+      "cdn_status": "verified"
     },
     {
       "file": "gallery/03-window-concern.png",
       "source_page": "https://www.duitang.com/blog/?id=775386653",
       "source_image": "https://a-ho-img.dtstatic.com/uploads/item/201706/29/20170629131731_8cNVS.png",
-      "subtitle": "原图原样保存，未另加字幕；小癞子的三帧组图为来源已拼接的电影截图"
+      "subtitle": "原图原样保存，未另加字幕；小癞子的三帧组图为来源已拼接的电影截图",
+      "watermark_check": "已人工查看完整图片，未见平台、账号或网站叠加水印。",
+      "cdn_url": "https://media.xiaolin.fun/life/screen/farewell-my-concubine/03-window-concern.png",
+      "cdn_status": "verified"
+    },
+    {
+      "file": "gallery/12-yuan-and-sword.jpg",
+      "source_page": "https://kinolab.org/FilmClip.php?id=4326",
+      "source_image": "https://kinolab.org/files/thumbnail/1786062007_07.jpg?0",
+      "width": 716,
+      "height": 348,
+      "scene": "蝶衣持剑，袁四爷站在身后",
+      "verification": "已逐张查看公开剧照；图注为本文解读，非电影对白。",
+      "subtitle": "无字幕，原图保存；未加字、未裁切。",
+      "watermark_check": "已人工查看完整图片，未见平台、账号或网站叠加水印。",
+      "cdn_url": "https://media.xiaolin.fun/life/screen/farewell-my-concubine/12-yuan-and-sword.jpg",
+      "cdn_status": "verified"
+    },
+    {
+      "file": "gallery/13-japanese-performance.jpg",
+      "source_page": "https://kinolab.org/FilmClip.php?id=4327",
+      "source_image": "https://kinolab.org/files/thumbnail/1786062081_08.jpg?0",
+      "width": 716,
+      "height": 348,
+      "scene": "蝶衣在日军观众面前演出",
+      "verification": "已逐张查看公开剧照；图注为本文解读，非电影对白。",
+      "subtitle": "无字幕，原图保存；未加字、未裁切。",
+      "watermark_check": "已人工查看完整图片，未见平台、账号或网站叠加水印。",
+      "cdn_url": "https://media.xiaolin.fun/life/screen/farewell-my-concubine/13-japanese-performance.jpg",
+      "cdn_status": "verified"
+    },
+    {
+      "file": "gallery/16-struggle-session.jpg",
+      "source_page": "https://kinolab.org/FilmClip.php?id=4330",
+      "source_image": "https://kinolab.org/files/thumbnail/1786062641_11.jpg?0",
+      "width": 716,
+      "height": 348,
+      "scene": "批斗中的蝶衣，身旁是戏服与火光",
+      "verification": "已逐张查看公开剧照；图注为本文解读，非电影对白。",
+      "subtitle": "无字幕，原图保存；未加字、未裁切。",
+      "watermark_check": "已人工查看完整图片，未见平台、账号或网站叠加水印。",
+      "cdn_url": "https://media.xiaolin.fun/life/screen/farewell-my-concubine/16-struggle-session.jpg",
+      "cdn_status": "verified"
+    },
+    {
+      "file": "gallery/18-final-rehearsal.jpg",
+      "source_page": "https://kinolab.org/FilmClip.php?id=4331",
+      "source_image": "https://kinolab.org/files/thumbnail/1786062694_12.jpg?0",
+      "width": 716,
+      "height": 348,
+      "scene": "最后排演时仍扮作虞姬的蝶衣",
+      "verification": "已逐张查看公开剧照；图注为本文解读，非电影对白。",
+      "subtitle": "无字幕，原图保存；未加字、未裁切。",
+      "watermark_check": "已人工查看完整图片，未见平台、账号或网站叠加水印。",
+      "cdn_url": "https://media.xiaolin.fun/life/screen/farewell-my-concubine/18-final-rehearsal.jpg",
+      "cdn_status": "verified"
+    },
+    {
+      "file": "gallery/17-juxian-bridal.jpg",
+      "source_page": "https://www.wfcn.co/film/farewell-my-concubine-1993",
+      "source_image": "https://image.tmdb.org/t/p/original/oSfReuzUq5Yyap9dmbv4oHY6Jak.jpg",
+      "width": 1920,
+      "height": 1080,
+      "scene": "菊仙成婚时掀起红盖头",
+      "verification": "已查看原图；此为成婚场景，用于嫁衣意象的前后呼应，不标为自尽前镜头。",
+      "subtitle": "无字幕，原图保存，未裁切。",
+      "watermark_check": "已人工查看完整图片，未见平台、账号或网站叠加水印。",
+      "cdn_url": "https://media.xiaolin.fun/life/screen/farewell-my-concubine/17-juxian-bridal.jpg",
+      "cdn_status": "verified"
+    },
+    {
+      "file": "gallery/11-backstage-partners.jpg",
+      "source_page": "https://kinolab.org/FilmClip.php?id=4325",
+      "source_image": "https://kinolab.org/files/thumbnail/1786061875_06.jpg?0",
+      "width": 716,
+      "height": 348,
+      "scene": "蝶衣在后台为小楼描画脸谱",
+      "verification": "已逐张查看公开剧照；图注为本文解读，非电影对白。",
+      "subtitle": "无字幕，原图保存；未加字、未裁切。",
+      "watermark_check": "已人工查看完整图片，未见平台、账号或网站叠加水印。",
+      "cdn_url": "https://media.xiaolin.fun/life/screen/farewell-my-concubine/11-backstage-partners.jpg",
+      "cdn_status": "verified"
+    },
+    {
+      "file": "gallery/15-xiao-si-as-yuji.jpg",
+      "source_page": "https://kinolab.org/FilmClip.php?id=4329",
+      "source_image": "https://kinolab.org/files/thumbnail/1786062304_10.jpg?0",
+      "width": 716,
+      "height": 348,
+      "scene": "换角场景中镜内扮作虞姬的小四",
+      "verification": "已逐张查看；不冒充小楼拉手或蝶衣的反应镜头。",
+      "subtitle": "无字幕，原图保存，未裁切。",
+      "watermark_check": "已人工查看完整图片，未见平台、账号或网站叠加水印。",
+      "cdn_url": "https://media.xiaolin.fun/life/screen/farewell-my-concubine/15-xiao-si-as-yuji.jpg",
+      "cdn_status": "verified"
     }
   ],
   "retired_candidates": [
@@ -100,6 +167,130 @@
       "width": 716,
       "height": 348,
       "subtitle": "保留原图；后两张自带英文字幕，未添加或翻译图片内文字"
+    },
+    {
+      "file": "gallery/15-dieyi-reaction.png",
+      "source_page": "https://www.bilibili.com/video/BV1Wy4y1q7TV/",
+      "source_type": "公开片段中电影画面的截图",
+      "clip_second": 9408,
+      "width": 640,
+      "height": 360,
+      "scene": "换角风波中蝶衣的反应特写",
+      "verification": "已逐张查看；图注为本文解读，非电影对白。",
+      "subtitle": "原帧保存，保留来源水印和画面已有字幕；未加字、未裁切。",
+      "selection_note": "发生于拉手前，不用来证明拉手后的表情；留作候选。"
+    },
+    {
+      "file": "gallery/07-farewell-to-shige.png",
+      "source_page": "https://www.bilibili.com/video/BV1dAf3Y2E9W/",
+      "source_type": "公开解说片段中保留原片对白的画面；未采用解说字幕画面",
+      "clip_second": 385,
+      "width": 1280,
+      "height": 640,
+      "scene": "小豆子离开时回望师哥，交代枕席下的钱",
+      "subtitle": "保留来源自带中英双语字幕；顶部水印区域已裁除，未另加字幕",
+      "crop": {
+        "left": 0,
+        "top": 80,
+        "right": 1280,
+        "bottom": 720,
+        "reason": "按作者要求裁掉顶部水印区域，保留人物与全部字幕"
+      },
+      "original_backup": "/tmp/concubine-original-stills/07-farewell-to-shige.png",
+      "excluded_reason": "用户于 2026-12-04 明确要求不使用 B 站截图，只用无水印图片；裁过水印的 B 站来源同样不再使用。"
+    },
+    {
+      "file": "gallery/08-shitou-farewell.png",
+      "source_page": "https://www.bilibili.com/video/BV1dAf3Y2E9W/",
+      "source_type": "公开解说片段中保留原片对白的画面；未采用解说字幕画面",
+      "clip_second": 390,
+      "width": 1280,
+      "height": 640,
+      "scene": "小石头含泪让小豆子离开",
+      "subtitle": "保留来源自带中英双语字幕；顶部水印区域已裁除，未另加字幕",
+      "crop": {
+        "left": 0,
+        "top": 80,
+        "right": 1280,
+        "bottom": 720,
+        "reason": "按作者要求裁掉顶部水印区域，保留人物与全部字幕"
+      },
+      "original_backup": "/tmp/concubine-original-stills/08-shitou-farewell.png",
+      "excluded_reason": "用户于 2026-12-04 明确要求不使用 B 站截图，只用无水印图片；裁过水印的 B 站来源同样不再使用。"
+    },
+    {
+      "file": "gallery/11-one-lifetime.png",
+      "source_page": "https://www.bilibili.com/video/BV16t411o7QB/",
+      "source_type": "公开片段中电影画面的截图",
+      "clip_second": 100,
+      "width": 1024,
+      "height": 560,
+      "scene": "蝶衣靠近小楼，谈到一起唱一辈子戏",
+      "verification": "已逐张查看；图注为本文解读，非电影对白。",
+      "subtitle": "原帧保存，保留来源水印和画面已有字幕；未加字、未裁切。",
+      "excluded_reason": "用户于 2026-12-04 明确要求不使用 B 站截图，只用无水印图片；裁过水印的 B 站来源同样不再使用。"
+    },
+    {
+      "file": "gallery/14-juxian-cares-for-dieyi.png",
+      "source_page": "https://www.bilibili.com/video/BV1Wy4y1q7TV/",
+      "source_type": "公开片段中电影画面的截图",
+      "clip_second": 8986,
+      "width": 640,
+      "height": 360,
+      "scene": "戒烟时菊仙以戏服裹住蝶衣并抱着他",
+      "verification": "已逐张查看；图注为本文解读，非电影对白。",
+      "subtitle": "原帧保存，保留来源水印和画面已有字幕；未加字、未裁切。",
+      "excluded_reason": "用户于 2026-12-04 明确要求不使用 B 站截图，只用无水印图片；裁过水印的 B 站来源同样不再使用。"
+    },
+    {
+      "file": "gallery/15-xiaolou-takes-dieyi.png",
+      "source_page": "https://www.bilibili.com/video/BV1Wy4y1q7TV/",
+      "source_type": "公开片段中电影画面的截图",
+      "clip_second": 9432,
+      "width": 640,
+      "height": 360,
+      "scene": "小楼面对戏班提出罢演，要与蝶衣一起离开；画面为拉手前的对白镜头。",
+      "verification": "已逐张查看；图注为本文解读，非电影对白。",
+      "subtitle": "原帧保存，保留来源水印和画面已有字幕；未加字、未裁切。",
+      "excluded_reason": "用户于 2026-12-04 明确要求不使用 B 站截图，只用无水印图片；裁过水印的 B 站来源同样不再使用。"
+    },
+    {
+      "file": "gallery/15-juxian-stops-xiaolou.png",
+      "source_page": "https://www.bilibili.com/video/BV1Wy4y1q7TV/",
+      "source_type": "公开片段中电影画面的截图",
+      "clip_second": 9452,
+      "width": 640,
+      "height": 360,
+      "scene": "菊仙上前拦住准备离开的小楼",
+      "verification": "已逐张查看；图注为本文解读，非电影对白。",
+      "subtitle": "原帧保存，保留来源水印和画面已有字幕；未加字、未裁切。",
+      "excluded_reason": "用户于 2026-12-04 明确要求不使用 B 站截图，只用无水印图片；裁过水印的 B 站来源同样不再使用。"
+    }
+  ],
+  "pending_scenes": [
+    {
+      "scene": "小豆子离开戏班时回望师哥、交代枕席下的钱",
+      "status": "pending-watermark-free-source"
+    },
+    {
+      "scene": "小石头含泪让小豆子离开",
+      "status": "pending-watermark-free-source"
+    },
+    {
+      "scene": "蝶衣与小楼谈一辈子戏的准确对白镜头",
+      "status": "pending-watermark-free-source"
+    },
+    {
+      "scene": "戒烟时菊仙照料蝶衣",
+      "status": "pending-watermark-free-source"
+    },
+    {
+      "scene": "小楼拉起蝶衣准备离开",
+      "status": "pending-watermark-free-source"
+    },
+    {
+      "scene": "菊仙上前拦住小楼",
+      "status": "pending-watermark-free-source"
     }
   ]
 }

@@ -13,7 +13,7 @@ description: >-
 
 ## 架构
 
-```
+```text
 作者本机                          GitHub
 ────────                          ──────
 gallery/（gitignore）
@@ -68,7 +68,7 @@ gallery/（gitignore）
 
 **COS URL 格式**（CDN 未配时用直链）：
 
-```
+```text
 https://media-1300240022.cos.ap-nanjing.myqcloud.com/life/entertainment/gulou-riverfront/01-nanjing-marathon.jpg
 ```
 
@@ -121,3 +121,7 @@ git push
 3. 协助改 `index.md`：`carousel-cdn` + COS URL + `publishResources: false`
 4. 仅 commit `index.md`，不 commit gallery
 5. 提醒 push 后 CI 会 verify + build
+
+## 影评剧照入口
+
+影评图片的查找、替换与水印核对，先执行 [film-stills](../film-stills/SKILL.md)。不使用 B 站截图，只采用无水印图片；不能将退选截图上传后重新用于正文。
