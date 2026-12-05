@@ -184,7 +184,7 @@ CD 流程（容器化，无 scp）：
 
 手动触发 CD 仅支持 `main`，对应提交须已完成 CI 镜像推送，否则在更新服务器配置前失败。服务器后续同步由 CD 的 fetch / checkout 完成，不再使用 `git pull`。
 
-CI 仍推送到官方 `ghcr.io`；服务器通过 [南大 GHCR 镜像](https://ghcr.nju.edu.cn) 加速拉取（见 `compose.yaml`）。
+CI 推送到官方 `ghcr.io`。CD 在 GitHub runner 上认证、拉取同一 SHA 的镜像，压缩后通过 SSH 传到服务器；服务器校验 SHA-256 并本地加载，再启动 Compose（`--pull never`）。镜像名仍沿用 `compose.yaml` 中的南大镜像前缀，但自动部署不再依赖服务器访问镜像仓库。拉取、传输或校验失败时，不停止旧容器。
 
 静态站点由 **Dockerfile** 在 CI 中构建并打入镜像，服务器不挂载 `site/` 目录。
 

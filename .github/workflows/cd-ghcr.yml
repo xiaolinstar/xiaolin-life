@@ -48,6 +48,41 @@ jobs:
       GHCR_TOKEN: ${{ github.token }}
 
     steps:
+      - name: Prepare deployment image on runner
+        run: |
+          set -euo pipefail
+          [[ "$DEPLOY_SHA" =~ ^[0-9a-f]{40}$ ]]
+          registry_config=$(mktemp -d)
+          trap 'rm -rf "$registry_config"' EXIT
+          printf '%s' "$GHCR_TOKEN" | docker --config "$registry_config" login ghcr.io --username "$GHCR_USER" --password-stdin
+          official_image="ghcr.io/xiaolinstar/xiaolin-life:sha-$DEPLOY_SHA"
+          for attempt in 1 2 3; do
+            if timeout 180s docker --config "$registry_config" pull --platform linux/amd64 "$official_image"; then
+              break
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              echo "Image pull failed; deployment has not touched the server." >&2
+              exit 1
+            fi
+            sleep "$((attempt * 10))"
+          done
+          image="ghcr.nju.edu.cn/xiaolinstar/xiaolin-life:sha-$DEPLOY_SHA"
+          docker tag "$official_image" "$image"
+          docker save "$image" | gzip -1 > deploy-image.tar.gz
+          sha256sum deploy-image.tar.gz > deploy-image.tar.gz.sha256
+          ls -lh deploy-image.tar.gz
+
+      - name: Transfer deployment image over SSH
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: ${{ secrets.SERVER_USER }}
+          password: ${{ secrets.SERVER_PASSWORD }}
+          source: "deploy-image.tar.gz,deploy-image.tar.gz.sha256"
+          target: /tmp/xiaolin-life-${{ env.DEPLOY_SHA }}
+          overwrite: true
+          command_timeout: 10m
+
       - name: Deploy matching configuration and image
         uses: appleboy/ssh-action@v1.0.0
         with:
@@ -55,41 +90,20 @@ jobs:
           username: ${{ secrets.SERVER_USER }}
           password: ${{ secrets.SERVER_PASSWORD }}
           command_timeout: 30m
-          envs: DEPLOY_SHA,BACKEND_MODE,GHCR_USER,GHCR_TOKEN
+          envs: DEPLOY_SHA,BACKEND_MODE
           script: |
             set -euo pipefail
             cd ${{ env.SERVER_DIR }}
             [[ "$DEPLOY_SHA" =~ ^[0-9a-f]{40}$ ]]
             export WEBSITE_IMAGE_TAG="sha-$DEPLOY_SHA"
-            image="ghcr.nju.edu.cn/xiaolinstar/xiaolin-life:$WEBSITE_IMAGE_TAG"
-            pull_with_retry() {
-              local attempt delay
-              for attempt in 1 2 3; do
-                if docker pull "$1"; then
-                  return 0
-                fi
-                if [ "$attempt" -lt 3 ]; then
-                  delay=$((attempt * 10))
-                  echo "Pull $1 attempt $attempt failed; retrying in ${delay}s."
-                  sleep "$delay"
-                fi
-              done
-              return 1
-            }
-            if ! pull_with_retry "$image"; then
-              official_image="ghcr.io/xiaolinstar/xiaolin-life:$WEBSITE_IMAGE_TAG"
-              echo "Mirror unavailable; trying the official registry."
-              registry_config=$(mktemp -d)
-              trap 'rm -rf "$registry_config"' EXIT
-              printf '%s' "$GHCR_TOKEN" | docker --config "$registry_config" login ghcr.io --username "$GHCR_USER" --password-stdin
-              if ! DOCKER_CONFIG="$registry_config" pull_with_retry "$official_image"; then
-                echo "Both registries failed; keeping the current container running." >&2
-                exit 1
-              fi
-              # Compose keeps its existing image name and uses this local copy.
-              docker tag "$official_image" "$image"
-            fi
-            git -c submodule.recurse=false fetch origin main
+            archive_dir="/tmp/xiaolin-life-$DEPLOY_SHA"
+            trap 'rm -rf "$archive_dir"' EXIT
+            echo "Verify and load the image transferred by the runner."
+            (cd "$archive_dir" && sha256sum -c deploy-image.tar.gz.sha256)
+            gzip -dc "$archive_dir/deploy-image.tar.gz" | docker load
+            docker image inspect "ghcr.nju.edu.cn/xiaolinstar/xiaolin-life:$WEBSITE_IMAGE_TAG" >/dev/null
+            echo "Synchronize configuration for $DEPLOY_SHA."
+            timeout 180s git -c submodule.recurse=false fetch origin main
             git -c submodule.recurse=false checkout --detach "$DEPLOY_SHA"
             mkdir -p volumes/website/logs volumes/website/certs
 
@@ -98,13 +112,13 @@ jobs:
                 echo "Deploy mode: behind-gateway (compose.behind-gateway.yaml, host :8080)"
                 # Drop any previous direct-tls publish of 80/443.
                 docker compose -f compose.yaml stop xiaolin-life-website 2>/dev/null || true
-                docker compose -f compose.behind-gateway.yaml up -d --force-recreate
+                docker compose -f compose.behind-gateway.yaml up -d --force-recreate --pull never
                 ;;
               direct-tls)
                 echo "Deploy mode: direct-tls (compose.yaml, host 80/443) — rollback only"
                 echo "Ensure xiaolin-gateway is stopped first, or bind will fail."
                 docker compose -f compose.behind-gateway.yaml stop xiaolin-life-website 2>/dev/null || true
-                docker compose -f compose.yaml up -d --force-recreate
+                docker compose -f compose.yaml up -d --force-recreate --pull never
                 ;;
               *)
                 echo "Unknown BACKEND_MODE=$BACKEND_MODE" >&2
