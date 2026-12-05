@@ -55,7 +55,31 @@ jobs:
             cd ${{ env.SERVER_DIR }}
             [[ "$DEPLOY_SHA" =~ ^[0-9a-f]{40}$ ]]
             export WEBSITE_IMAGE_TAG="sha-$DEPLOY_SHA"
-            docker pull "ghcr.nju.edu.cn/xiaolinstar/xiaolin-life:$WEBSITE_IMAGE_TAG"
+            image="ghcr.nju.edu.cn/xiaolinstar/xiaolin-life:$WEBSITE_IMAGE_TAG"
+            pull_with_retry() {
+              local attempt delay
+              for attempt in 1 2 3; do
+                if docker pull "$1"; then
+                  return 0
+                fi
+                if [ "$attempt" -lt 3 ]; then
+                  delay=$((attempt * 10))
+                  echo "Pull $1 attempt $attempt failed; retrying in ${delay}s."
+                  sleep "$delay"
+                fi
+              done
+              return 1
+            }
+            if ! pull_with_retry "$image"; then
+              official_image="ghcr.io/xiaolinstar/xiaolin-life:$WEBSITE_IMAGE_TAG"
+              echo "Mirror unavailable; trying the official registry."
+              if ! pull_with_retry "$official_image"; then
+                echo "Both registries failed; keeping the current container running." >&2
+                exit 1
+              fi
+              # Compose keeps its existing image name and uses this local copy.
+              docker tag "$official_image" "$image"
+            fi
             git -c submodule.recurse=false fetch origin main
             git -c submodule.recurse=false checkout --detach "$DEPLOY_SHA"
             mkdir -p volumes/website/logs volumes/website/certs
