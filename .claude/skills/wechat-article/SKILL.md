@@ -1,11 +1,17 @@
 ---
 name: wechat-article
-description: 将 xiaolin-life 的 Hugo Page Bundle 或普通 Markdown 转为公众号渠道稿及内联样式 HTML；使用从 xiaolin-docs 借鉴的蓝灰模板，保留图片、表格与图注，支持格式审查、生成及已有稿件润色。
+description: 将 xiaolin-life 的 Hugo Page Bundle 或普通 Markdown 转为公众号渠道稿及内联样式 HTML；影视文章使用本项目影视模板分支，其他文章可使用蓝灰模板；保留图片、表格与图注，支持格式审查、生成及已有稿件润色。
 ---
 
 # 微信公众号文章
 
 从已有 Origin 生成渠道稿，或润色已有渠道稿。不编造亲历，不因排版改写事实；发布动作按用户授权范围执行。
+
+## 影视文章发表入口
+
+`content/screen/` 及影视文章的公众号准备，先读 [影视文章发表](references/screen-publish.md)，渠道稿设置 `profile: screen`，使用 `assets/screen-theme.json`。按已发表《肖申克》头尾截图渲染居中栏目名、作品名、电影资料、评分卡及固定尾签；保留简介与影评层级，不套用通用蓝灰编号标题。
+
+影视原稿创作、审查与选图先使用 [screen-review](../screen-review/SKILL.md)。用户已确认《肖申克的救赎》公众号发表；头尾已按用户提供的发表截图整理；完整历史 HTML 和正文样式未恢复。通用蓝灰模板是其他内容的默认分支。
 
 ## 模板与来源
 
@@ -18,7 +24,7 @@ description: 将 xiaolin-life 的 Hugo Page Bundle 或普通 Markdown 转为公�
 ## Generate
 
 1. 读取 Origin，清点标题、正文图片、图注、表格及特殊语法。
-2. 按格式契约判断支持范围。表格保留原结构，超出上游验收范围列入报告，不自动拆分或改成文字。
+2. 按格式契约判断支持范围。表格保留原结构；影视分支的标准五列评分表按截图转为评分卡，其他表格超出上游验收范围列入报告，不自动拆分。
 3. 直接转换 Hugo 原稿，或先按内容模板整理 `wechat.md`。文案改编与格式转换分开；通用转换器不含 CABO 等具体文章的字符串替换。
 4. 在项目根目录运行：
 
@@ -45,3 +51,7 @@ description: 将 xiaolin-life 的 Hugo Page Bundle 或普通 Markdown 转为公�
 | `wechat-review.json` | 静态生成结果、范围警告、图片分发状态与各阶段未验证项 |
 
 转换目标是微信公众号可粘贴的 HTML 富文本，不是 Markdown 源码、微信 API 请求或已发布文章。本地图片版本仅为预览；正式方案沿用自有 CDN → Chrome 全文复制 → 微信粘贴，不默认增加微信素材库上传步骤。
+
+## 发布事实与使用边界
+
+只处理已有 Origin 的公众号渠道适配，不从零写影视评价，不维护剧照规则，不自动上传 COS 或执行后台发表。输入不足时先回到相应创作 skill。跨平台已发表事实统一写入 [发布台账](../../../data/article-publications.json)，不只保存在 exports/。用户明确确认已发表可登记 published；未知日期、链接、发表稿件哈希留 null，不能用站点 date 或当前稿件版本补猜。

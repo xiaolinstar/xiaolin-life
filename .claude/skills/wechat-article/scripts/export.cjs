@@ -13,6 +13,9 @@ const field = key => {
   const value = fm?.[1].match(new RegExp(`^${key}:\\s*(.+)$`, 'm'))?.[1]?.trim();
   return value?.replace(/^(["'])(.*)\1$/, '$2') || '';
 };
+const profile = field('profile');
+if (profile && profile !== 'screen') throw Error('Unsupported profile: ' + profile);
+if (profile === 'screen') Object.assign(theme, JSON.parse(fs.readFileSync(path.join(assets, 'screen-theme.json'), 'utf8')));
 let body = source.slice(fm?.[0].length || 0).replace(/<!--[^]*?-->/g, '');
 const images = [];
 const warnings = [];
@@ -25,6 +28,7 @@ body = body.replace(/{{<\s*figure\s+([^]*?)>}}/g, (_, attrs) => {
 });
 if (/{{[<%]/.test(body)) throw Error('Unsupported Hugo shortcode; adapt explicitly before export');
 const tokens = parser.parse(body, {});
+const sourceTables = tokens.filter(t => t.type === 'table_open').length;
 const h1s = tokens.filter(t => t.type === 'heading_open' && t.tag === 'h1');
 if (h1s.length > 1) throw Error('Only one article H1 is supported');
 const title = field('title') || (h1s.length ? tokens[tokens.indexOf(h1s[0]) + 1].content : '');
@@ -35,8 +39,11 @@ if (h1s.length) {
   if (tokens[i + 1].content !== title) throw Error('Front matter title and H1 differ');
   tokens.splice(i, 3);
 }
-const forbidden = tokens.find(t => t.type === 'heading_open' && !['h2', 'h3'].includes(t.tag));
-if (forbidden) throw Error('Body supports H2/H3 only');
+const forbidden = tokens.find(t => t.type === 'heading_open' && !(profile === 'screen' ? ['h2', 'h3', 'h4'] : ['h2', 'h3']).includes(t.tag));
+if (forbidden) throw Error(profile === 'screen' ? 'Screen body supports H2/H3/H4 only' : 'Body supports H2/H3 only');
+const screen = profile === 'screen'
+  ? require('./screen-layout.cjs')(tokens, parser, { field, title, theme })
+  : { header: '', footer: '', ratingCards: 0 };
 for (const t of tokens) {
   if (t.type === 'fence' && /^(mermaid|plantuml|math|latex)\b/i.test(t.info)) throw Error('Diagram/math fences require reviewed PNG before export');
   if (t.type === 'fence') {
@@ -79,19 +86,27 @@ for (let i = 0; i < tokens.length; i++) {
   if (inReferences && token.type === 'paragraph_open') token.attrSet('style', referenceStyle);
 }
 let heading = 0;
-parser.renderer.rules.heading_open = (ts, i) => ts[i].meta?.referenceHeading
+parser.renderer.rules.heading_open = (ts, i) => profile === 'screen'
+  ? `<p style="${theme.styles[ts[i].tag]}">`
+  : ts[i].meta?.referenceHeading
   ? '<p style="margin:28px 0 12px;padding-top:16px;border-top:1px solid #dce2e8;font-size:15px;line-height:1.6;font-weight:700;color:#555;">'
   : ts[i].tag === 'h2'
   ? `<section style="${theme.styles.h2}"><p style="margin:0;text-align:center;line-height:1.4;"><span style="display:inline-block;margin-right:8px;font-size:20px;font-weight:700;color:#175da4;vertical-align:middle;">${String(++heading).padStart(2, '0')}</span><span style="display:inline-block;max-width:80%;vertical-align:middle;font-size:15px;line-height:1.55;font-weight:700;color:#175da4;">`
   : `<p style="${theme.styles.h3}">`;
-parser.renderer.rules.heading_close = (ts, i) => ts[i].meta?.referenceHeading ? '</p>\n' : ts[i].tag === 'h2'
+parser.renderer.rules.heading_close = (ts, i) => profile === 'screen' ? '</p>\n' : ts[i].meta?.referenceHeading ? '</p>\n' : ts[i].tag === 'h2'
   ? '</span></p><section style="margin:3px 0 0;border-top:3px solid #b8c6cf;height:0;font-size:0;line-height:0;"></section></section>\n'
   : '</p>\n';
 parser.renderer.rules.fence = (ts, i) => `<pre style="${theme.styles.codeBlock}"><code style="${theme.styles.codeContent}">${esc(ts[i].content)}</code></pre>\n`;
 let html = parser.renderer.render(tokens, parser.options, {});
 for (const [tag, style] of Object.entries(theme.styles)) {
   if (['section', 'caption', 'codeBlock', 'codeContent', 'img'].includes(tag)) continue;
-  html = html.replace(new RegExp(`<${tag}(\\s[^>]*?)?>`, 'g'), (match, attrs = '') => attrs.includes('style=') ? match : `<${tag}${attrs} style="${style}">`);
+  html = html.replace(new RegExp(`<${tag}(\\s[^>]*?)?>`, 'g'), (match, attrs = '') => {
+    if (attrs.includes('style=')) {
+      if (['th', 'td'].includes(tag)) return match.replace(/style="([^"]*)"/, (_, existing) => `style="${style}${existing}"`);
+      return match;
+    }
+    return `<${tag}${attrs} style="${style}">`;
+  });
 }
 const tables = tokens.filter(t => t.type === 'table_open').length;
 for (let i = 0; i < tokens.length; i++) {
@@ -100,17 +115,17 @@ for (let i = 0; i < tokens.length; i++) {
   for (let j = i + 1; tokens[j].type !== 'thead_close'; j++) if (tokens[j].type === 'th_open') columns++;
   if (columns > 2) warnings.push(`Table has ${columns} columns: outside xiaolin-docs two-column acceptance; preserved for review`);
 }
-html = `<section style="${theme.styles.section}">${html}</section>`;
+html = `<section style="${theme.styles.section}">${screen.header}${html}${screen.footer}</section>`;
 const report = {
   input, title, summary: field('summary') || field('description'), template: theme.name,
-  tables, images: images.length, static_status: 'generated', warnings,
+  tables: sourceTables, rendered_tables: tables, rating_cards: screen.ratingCards, images: images.length, static_status: 'generated', warnings,
   local_preview: 'not-visually-verified', wechat_paste: 'not-verified', saved_reopen: 'not-verified', mobile_preview: 'not-verified',
   distribution: images.some(i => i.status === 'local-preview-only') ? 'local-preview-only' : 'cdn-requires-verification'
 };
 const outputs = {
   'wechat.html': fs.readFileSync(path.join(assets, 'page.html'), 'utf8').replaceAll('{{title}}', esc(title)).replace('{{body}}', html),
   'wechat-body.html': html,
-  'wechat.md': '# ' + title + '\n\n' + body,
+  'wechat.md': (fm ? fm[0].trimEnd() + '\n\n' : '') + '# ' + title + '\n\n' + body,
   'images.json': JSON.stringify({ input, title, images }, null, 2) + '\n',
   'wechat-review.json': JSON.stringify(report, null, 2) + '\n'
 };

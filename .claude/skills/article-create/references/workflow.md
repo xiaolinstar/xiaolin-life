@@ -81,7 +81,8 @@ pnpm run site:dev   # http://localhost:1313
 | 场景 | 用哪个 skill |
 |---|---|
 | 新建生活/办公文章 | **article-create**（本 skill）|
-| 新建饮品页 | **[drinkzen](../drinkzen/SKILL.md)** skill |
-| 已建文章配图 | **[media-publish](../media-publish/SKILL.md)** skill |
-| 改 CDN URL | **[media-publish](../media-publish/SKILL.md)** skill |
-| origin → 小红书 | **[origin-distribute](../origin-distribute/SKILL.md)** skill |
+| 新建饮品页 | **[drinkzen](../../drinkzen/SKILL.md)** skill |
+| 已建文章配图 | **[media-publish](../../media-publish/SKILL.md)** skill |
+| 改 CDN URL | **[media-publish](../../media-publish/SKILL.md)** skill |
+
+影视评价与公众号准备的入口见 [文章工作流](../../../../docs/article-workflow.md)。

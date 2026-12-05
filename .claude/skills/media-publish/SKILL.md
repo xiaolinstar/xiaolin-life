@@ -124,4 +124,6 @@ git push
 
 ## 影评剧照入口
 
-影评图片的查找、替换与水印核对，先执行 [film-stills](../film-stills/SKILL.md)。不使用 B 站截图，只采用无水印图片；不能将退选截图上传后重新用于正文。
+影评图片的查找、替换与水印核对，先执行 [screen-review 的剧照规范](../screen-review/references/stills.md)。不使用 B 站截图，只采用无水印图片；不能将退选截图上传后重新用于正文。
+
+媒体上传成功只代表图片公开可访问，不代表站点或微信公众号已发表；文章发布事实由 data/article-publications.json 记录。

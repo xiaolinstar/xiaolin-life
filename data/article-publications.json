@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "articles": {
+    "content/screen/shawshank-redemption/index.md": {
+      "platforms": {
+        "wechat": {
+          "status": "published",
+          "url": null,
+          "published_at": null,
+          "published_source_sha256": null,
+          "confirmation": {
+            "method": "user-confirmed",
+            "confirmed_on": "2026-12-05",
+            "note": "用户明确确认《肖申克的救赎》已在微信公众号发表，并提供头尾截图；实际日期、URL、完整历史渠道稿及原工具未恢复。"
+          },
+          "visual_references": [
+            ".claude/skills/wechat-article/references/shawshank-wechat-header.png",
+            ".claude/skills/wechat-article/references/shawshank-wechat-footer.png"
+          ]
+        }
+      }
+    },
+    "content/life/table-game/cabo/index.md": {
+      "platforms": {
+        "wechat": {
+          "status": "published",
+          "url": null,
+          "published_at": null,
+          "published_source_sha256": null,
+          "confirmation": {
+            "method": "user-confirmed",
+            "confirmed_on": "2026-11-22",
+            "note": "用户在本对话中确认已完成公众号文章发布；确认日期不等同于后台实际发表时刻。"
+          }
+        }
+      }
+    },
+    "content/screen/farewell-my-concubine/index.md": {
+      "platforms": {
+        "wechat": {
+          "status": "prepared",
+          "url": null,
+          "published_at": null,
+          "published_source_sha256": null,
+          "prepared_on": "2026-12-05",
+          "note": "渠道材料及 CDN 图片已准备，影视格式仍在审阅；未获得公众号已发表确认。"
+        }
+      }
+    }
+  }
+}

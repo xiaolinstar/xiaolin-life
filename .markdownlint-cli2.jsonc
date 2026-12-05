@@ -5,7 +5,7 @@
     ".tools/README.md",
     "docs/**/*.md",
     ".claude/README.md",
-    ".claude/skills/origin-distribute/**/*.md",
+    ".claude/skills/screen-review/**/*.md",
     ".claude/rules/**/*.md",
     "content/**/*.md",
     "sre/**/*.md"

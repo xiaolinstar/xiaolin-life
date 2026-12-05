@@ -108,8 +108,9 @@ pnpm install                   # 自动触发 husky prepare
 
 ## Skills / Rules
 
-- 项目级 Skill：`/article-create`、`/drinkzen`、`/media-publish`、`/origin-distribute`、`/wechat-screen-review` 等（见 `.claude/skills/`）
+- 项目级 Skill：`/article-create`、`/screen-review`、`/drinkzen`、`/media-publish`、`/wechat-article`、`/wechat-screen-review` 等（见 `.claude/skills/`）
 - 项目级 Rule：`.claude/rules/core.md`（通用）+ `.claude/rules/framework/nodejs.md`（Node.js）
+- 文章任务路由：[docs/article-workflow.md](docs/article-workflow.md)；非饮品发布事实：`data/article-publications.json`
 - 外部 Skill 注册表：`skills-lock.json`
 
 **`skills-lock.json` 边界原则**（避免 `npx skills` 覆盖冲突）：

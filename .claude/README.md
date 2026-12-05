@@ -99,9 +99,20 @@ cp -r /path/to/skill .claude/skills/skill-name
 
 ## 当前技能列表
 
-| 技能名称 | 来源 | 版本 |
-| --------- | ------ | ------ |
-| find-skills | GitHub | - |
-| gh-cli | GitHub | - |
-| nano-banana-2 | GitHub | - |
-| git | SkillHub | 1.0.8 |
+文章任务按 [文章工作流](../docs/article-workflow.md) 路由。
+
+| 技能名称 | 使用场景 | 规范入口 |
+| --- | --- | --- |
+| article-create | 生活、办公草稿骨架 | [SKILL.md](skills/article-create/SKILL.md) |
+| screen-review | 电影、剧集评价、剧照选取 | [SKILL.md](skills/screen-review/SKILL.md) |
+| media-publish | COS/CDN 上传与校验 | [SKILL.md](skills/media-publish/SKILL.md) |
+| wechat-article | 已有正文转公众号，包含影视分支 | [SKILL.md](skills/wechat-article/SKILL.md) |
+| drinkzen | 饮品页、plog、饮品运营记录 | [SKILL.md](skills/drinkzen/SKILL.md) |
+| find-skills | 查找外部技能 | [SKILL.md](skills/find-skills/SKILL.md) |
+| gh-cli | GitHub 操作 | [SKILL.md](skills/gh-cli/SKILL.md) |
+| git | 版本控制 | [SKILL.md](skills/git/SKILL.md) |
+| nano-banana-2 | 指定该工具的图像生成 | [SKILL.md](skills/nano-banana-2/SKILL.md) |
+
+film-stills 已合并到 screen-review 的剧照参考；origin-distribute 占位已删除。历史 article-publish 已改为 article-create，wechat-article-writer 已删除，不作为当前入口。
+
+非饮品文章的跨平台发表记录保存在 [data/article-publications.json](../data/article-publications.json)，不放在 skill 正文中，也不只保存在被忽略的 exports/。

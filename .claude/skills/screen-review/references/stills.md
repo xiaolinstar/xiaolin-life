@@ -1,7 +1,3 @@
----
-name: film-stills
-description: 为本项目影评查找、筛选和替换真实电影剧照，核对场景与来源，维护 media-sources.json。用户要求补剧照、替换配图或检查影评图片时使用；不使用 B 站截图，只采用无水印图片。
----
 
 # 影评剧照
 
@@ -24,4 +20,4 @@ description: 为本项目影评查找、筛选和替换真实电影剧照，核�
 6. 核对正文引用均有文件和来源记录，无退选图片残留；运行 Markdown lint，涉及图片路径时检查 Hugo 草稿构建。
 7. 交付时说明替换或撤下数量、仍待补的场景和本地／CDN 状态。不把本地预览当作已发布。
 
-需要上传 COS/CDN 时使用 [media-publish](../media-publish/SKILL.md)。选图与本地替换不自动执行上传、commit 或 push。
+需要上传 COS/CDN 时使用 [media-publish](../../media-publish/SKILL.md)。选图与本地替换不自动执行上传、commit 或 push。

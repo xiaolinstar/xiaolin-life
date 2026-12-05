@@ -42,3 +42,7 @@ node .claude/skills/wechat-article/scripts/export.cjs content/life/table-game/ca
 5. 报告分别记录生成、本地视觉、粘贴、保存重开与手机预览状态。只有实际观察到的环节才标为已验证；未进行发布不得写已发布。
 
 输出放在已忽略的 exports/。转换和排版不自动授权发布，Origin 不因导出变更 draft 状态。
+
+## 与创作及发布台账的关系
+
+任务入口见 [文章工作流](article-workflow.md)。影视作品的讨论、原稿与剧照规则由 screen-review 维护；本 SOP 只负责公众号适配。发表后更新 [统一发布台账](../data/article-publications.json)，用户确认与平台观测分别记录，未知 URL、发表日期和发表版本保持空值。

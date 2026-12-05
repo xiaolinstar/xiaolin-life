@@ -47,24 +47,20 @@
       "version": "0.4.0",
       "install_command": "drinkzen-admin skill install"
     },
-    "origin-distribute": {
-      "path": ".claude/skills/origin-distribute",
-      "sourceType": "project-local"
+    "wechat-article": {
+      "path": ".claude/skills/wechat-article",
+      "sourceType": "project-local",
+      "version": "0.3.0"
+    },
+    "screen-review": {
+      "path": ".claude/skills/screen-review",
+      "sourceType": "project-local",
+      "version": "0.1.0"
     },
     "wechat-screen-review": {
       "path": ".claude/skills/wechat-screen-review",
       "version": "0.1.0",
       "sourceType": "project-local"
-    },
-    "wechat-article": {
-      "path": ".claude/skills/wechat-article",
-      "sourceType": "project-local",
-      "version": "0.2.0"
-    },
-    "film-stills": {
-      "path": ".claude/skills/film-stills",
-      "sourceType": "project-local",
-      "version": "0.1.0"
     }
   }
 }
