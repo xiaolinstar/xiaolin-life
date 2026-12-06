@@ -2,7 +2,7 @@
 title: "霸王别姬 · 1993"
 description: "从程蝶衣对戏与对段小楼的两条执念，理解一个人如何把人生寄托在少数东西上，又如何在这些东西改变时无处安顿。"
 date: 2026-10-29
-draft: true
+draft: false
 featureimage: "https://media.xiaolin.fun/life/screen/farewell-my-concubine/18-final-rehearsal.jpg"
 showTableOfContents: true
 categories:
