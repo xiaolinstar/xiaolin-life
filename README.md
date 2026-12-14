@@ -45,6 +45,14 @@
 - Linux 学习：系统学习路线与经验记录
 - Mac 办公体验：Mac 系统下的高效办公配置
 
+### 饮品测评
+
+- DrinkZen 多品牌饮品页（瑞幸、星巴克、Tim Hortons、Manner、喜茶等），运营流程见 [DrinkZen 运营](#drinkzen-运营)
+
+### 影评
+
+- 电影与剧集评价：《霸王别姬》《肖申克的救赎》《阿甘正传》《千与千寻》《白色巨塔》等
+
 ## 技术栈
 
 [![Hugo](https://img.shields.io/badge/Hugo-0.168.0%20extended-FF4088?style=flat-square&logo=hugo&logoColor=white)](https://gohugo.io/)
@@ -87,11 +95,13 @@ hugo server -D
 ### Lint
 
 ```bash
-pnpm run lint        # markdownlint-cli2（CI 必跑）
-pnpm run lint:fix    # 自动修复可修项
+pnpm run lint          # markdownlint-cli2（CI 必跑）
+pnpm run lint:fix      # 自动修复可修项
+pnpm run format        # = lint:fix（别名）
+pnpm run format:check  # = lint（别名）
 ```
 
-规则配置：[.markdownlint-cli2.jsonc](.markdownlint-cli2.jsonc)（默认禁用 MD013 行长、MD024 重复标题、MD033 内联 HTML、MD034 裸 URL、MD036 emphasis 作标题、MD041 首行必为标题、MD060 表格对齐）。
+规则配置：[.markdownlint-cli2.jsonc](.markdownlint-cli2.jsonc)（默认禁用 MD013 行长、MD024 重复标题、MD033 内联 HTML、MD034 裸 URL、MD036 emphasis 作标题、MD041 首行必为标题、MD060 表格对齐）。lint 范围以配置的 `globs` 为准，含 `AGENTS.md`、`CLAUDE.md`、`README.md`、`docs/**`、`content/**`、`sre/**`、`.claude/**`；内容站只有 markdownlint 一种格式工具，所以 `format` 与 `lint` 等价。
 
 ### Git hooks（Husky + commitlint + lint-staged）
 
@@ -122,15 +132,21 @@ hook 行为：
 ```text
 config/           Hugo 配置（站点、主题、菜单、中文语言）
 content/          全部 Markdown 内容
+  drinkzen/       饮品测评（多品牌）
   life/           生活记录
   office/         轻松办公
+  screen/         影评
+  articles/       文章索引页
+  categories/     分类页
   about/          关于页面
+data/             Hugo 数据（发布台账、DrinkZen 运营、检索配置）
 static/assets/    站点级小资源（SVG 等；大图见 content/.../gallery/）
 themes/blowfish/  Blowfish 主题
 layouts/          自定义布局（ICP 备案、llms.txt）
 assets/img/       Hugo 管道资源（占位图、SVG 封面）
 scripts/          构建与迁移脚本
 docs/             MEDIA-OSS.md（COS 部署）、MEDIA-STANDARDS.md（作者规范）
+sre/forward/      内容规划
 ```
 
 日常运营：在 `content/` 新建 Page Bundle，**原图 / 原视频放同目录 `gallery/`**，上传 COS 后 Markdown 用 COS/CDN URL；`gallery/` 不进 Git。详见 [docs/MEDIA-STANDARDS.md](docs/MEDIA-STANDARDS.md) 与 [docs/MEDIA-OSS.md](docs/MEDIA-OSS.md)。

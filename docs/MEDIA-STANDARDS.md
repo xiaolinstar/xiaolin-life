@@ -141,7 +141,7 @@ git commit -m "chore: 媒体迁出 Git，改由 COS 分发"
 ### 新文章
 
 1. 创建 `content/<分区>/<slug>/index.md`。
-2. 从 `${RAW_MEDIA_ROOT}` 对应路径拷贝（或硬链）到 `content/<分区>/<slug>/gallery/`；D 盘原素材保持不动。
+2. 从 `${RAW_MEDIA_ROOT}` 对应路径拷贝（或硬链）到 `content/<分区>/<slug>/gallery/`；D 盘原素材保持不动。`RAW_MEDIA_ROOT` 是可选键（仅 Windows 作者机 raw 流使用，见 `.env.example`），未设置时直接用本地素材目录。
 3. 本地预览：`pnpm run site:dev`（写作期 shortcode 读本地 `gallery/`）。
 4. 上传 COS：
 

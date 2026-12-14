@@ -9,12 +9,12 @@
 | 层 | 放什么 | 路径 |
 | ---- | -------- | ------ |
 | L0 模板 | `COS_PREFIX`、`MEDIA_CDN_BASE` 等 | `.env.example` |
-| L2 CD | SSH 部署 | 仓库 **Secrets**：`SERVER_*`（无 CI Variables） |
+| L2 CD | SSH 部署 | 仓库 **Secrets**：`SERVER_*`（无 workflow 消费的 Variables） |
 | L3 凭证 | SecretId / SecretKey | **`~/.cos.yaml`**（coscli） |
 | L3 本机 | 前缀、CDN、可选 bucket 覆盖 | 仓库根 `.env` |
-| L3 VPS | 无 | `compose.yaml` 仅 `TZ`，upstream **80/443**（容器内 nginx 终结 SSL） |
-| L3 备份 | 本机 `.env` 快照 | `~/.config/xiaolinstar/xiaolin-life/local.env` |
-| L2 备份 | GitHub 清单 | `~/.config/xiaolinstar/xiaolin-life/github-production.env` |
+| L3 VPS | 无 | compose 仅 `TZ`；现网 behind-gateway 发布宿主 `8080` → 容器 80，TLS 由 xiaolin-gateway 终结（`direct-tls` 80/443 仅回退） |
+| L3 备份 | 本机 `.env` 快照（可选，尚未建立） | `~/.config/xiaolinstar/xiaolin-life/local.env` |
+| L2 备份 | GitHub 清单 | `~/.config/xiaolinstar/xiaolin-life/github/{variables,secrets}.env` |
 
 **VPS 上不应存在 `.env`**（已确认无文件即达标）。COS 凭证仅本机 `~/.cos.yaml`。
 
@@ -63,15 +63,21 @@ chmod 600 ~/.config/xiaolinstar/xiaolin-life/local.env
 
 ## GitHub L2 同步（party-helper 模式）
 
-与 **party-helper** 相比，life 的 L2 **更简单**：只有 3 个仓库级 SSH Secrets，无 GitHub Environment、无构建 Variables、无邮件 Secrets。详见 `docs/env/github-environments.example.env`。
+与 **party-helper** 相比，life 的 L2 **更简单**：只有 3 个仓库级 SSH Secrets，无 GitHub Environment、无邮件 Secrets、无 workflow 消费的 Variables。详见 `docs/env/github-environments.example.env`。
+
+仓库内 `docs/env/github-production.env` **只含占位符**（ADR-0012「L0 模板不含真值」）。**复制后必须先填入真值再 sync**——`sync:github-env` 不校验占位符，会把 `<121_PUBLIC_IP>` 之类原样写入 GitHub Secrets，直接打断 CD。
 
 ```bash
-mkdir -p ~/.config/xiaolinstar/xiaolin-life
-cp docs/env/github-production.env ~/.config/xiaolinstar/xiaolin-life/github-production.env
-chmod 600 ~/.config/xiaolinstar/xiaolin-life/github-production.env
+mkdir -p ~/.config/xiaolinstar/xiaolin-life/github
+cp docs/env/github-production.env ~/.config/xiaolinstar/xiaolin-life/github/secrets.env
+: > ~/.config/xiaolinstar/xiaolin-life/github/variables.env  # 本项目无 Variables，留空即可
+chmod 600 ~/.config/xiaolinstar/xiaolin-life/github/*.env
+# 编辑 secrets.env，填入 SERVER_HOST / SERVER_USER / SERVER_PASSWORD 真值
 pnpm sync:github-env -- --dry-run
 pnpm sync:github-env
 ```
+
+旧单文件路径 `~/.config/xiaolinstar/xiaolin-life/github-production.env` 仍被 sync 识别，但加载顺序里它**覆盖** `github/secrets.env`；两者不要同时维护。
 
 ## Agent 禁区
 

@@ -29,15 +29,20 @@ content/          全部 Markdown 内容（page bundle 模式）
   drinkzen/       饮品测评（多品牌）
   life/           生活记录
   office/         轻松办公
+  screen/         影评
+  articles/       文章索引页
+  categories/     分类页
   about/          关于页面
+data/             Hugo 数据（发布台账、DrinkZen 运营、检索配置）
 static/assets/    站点级小资源
 themes/blowfish/  主题（git submodule，勿直接编辑）
 layouts/          自定义布局（ICP 备案、llms.txt）
 assets/img/       Hugo 管道资源
 scripts/          构建与媒体脚本（Python + Bash）
 docs/             文档（MEDIA-OSS / MEDIA-STANDARDS / env / superpowers）
+sre/forward/      内容规划
 .claude/          Claude Code 配置（rules / skills / settings）
-.github/workflows/ CI / CD / Pages / media-verify
+.github/workflows/ CI / CD / Pages / media-verify / uptime
 ```
 
 ## 常用命令

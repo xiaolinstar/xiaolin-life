@@ -30,6 +30,8 @@
     "sync:github-env": "node scripts/cd/sync-github-env.mjs",
     "lint": "markdownlint-cli2",
     "lint:fix": "markdownlint-cli2 --fix",
+    "format": "markdownlint-cli2 --fix",
+    "format:check": "markdownlint-cli2",
     "prepare": "husky",
     "drinkzen:status": "python3 scripts/drinkzen-operations.py status",
     "test:search": "node --test scripts/test-search.cjs"
