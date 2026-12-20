@@ -50,7 +50,7 @@
   }
 }
 
-/* ========== Homepage Hero（全屏 + 极光背景） ========== */
+/* ========== Homepage Hero（全屏 + 湖景） ========== */
 
 /* Hero 撑满首屏：main 的剩余空间全部给 hero（body 为 h-screen flex 布局） */
 .home-hero {
@@ -81,88 +81,36 @@ main:has(.home-hero) .home-hero {
   }
 }
 
-/* 极光流动背景 */
-@keyframes aurora-drift {
-  from {
-    transform: translate3d(-6%, -4%, 0) scale(1) rotate(0deg);
-  }
-  to {
-    transform: translate3d(8%, 7%, 0) scale(1.18) rotate(10deg);
-  }
-}
-
-.home-aurora {
+#home-lake {
   position: fixed;
   inset: 0;
+  width: 100%;
+  height: 100%;
   z-index: -10;
-  overflow: hidden;
-  background: linear-gradient(180deg, #eef4ff 0%, #f5f8fc 50%, #fdfdfd 100%);
+  pointer-events: none;
+  background: linear-gradient(#c6dbe3, #fff0dc 62%, #acc9ce);
 }
 
-:root.dark .home-aurora {
-  background: linear-gradient(180deg, #0b1020 0%, #131b2c 55%, #262626 100%);
+.dark #home-lake {
+  background: linear-gradient(#101e36, #344358 62%, #10253b);
 }
 
-.home-aurora__blob {
-  position: absolute;
-  width: 65vmax;
-  height: 65vmax;
-  border-radius: 9999px;
-  filter: blur(90px);
-  opacity: 0.5;
-  will-change: transform;
-  animation: aurora-drift 26s ease-in-out infinite alternate;
+.home-hero .lead {
+  color: #465661;
+  text-wrap: balance;
 }
 
-.home-aurora__blob--1 {
-  top: -25%;
-  left: -15%;
-  background: radial-gradient(circle at 30% 30%, rgba(96, 165, 250, 0.8), transparent 65%);
+.dark .home-hero .lead {
+  color: #cad6e1;
 }
 
-.home-aurora__blob--2 {
-  top: -12%;
-  right: -22%;
-  background: radial-gradient(circle at 60% 40%, rgba(45, 212, 191, 0.65), transparent 65%);
-  animation-duration: 32s;
-  animation-delay: -9s;
-}
-
-.home-aurora__blob--3 {
-  bottom: -30%;
-  left: 12%;
-  background: radial-gradient(circle at 50% 60%, rgba(167, 139, 250, 0.6), transparent 65%);
-  animation-duration: 38s;
-  animation-delay: -18s;
-}
-
-:root.dark .home-aurora__blob {
-  opacity: 0.4;
-}
-
-/* Vanta Birds 画布叠加在光斑之上、轻纱之下 */
-.home-aurora canvas.vanta-canvas {
-  position: absolute;
-  inset: 0;
-}
-
-/* 底部轻纱，保证正文与页脚可读 */
-.home-aurora__veil {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: radial-gradient(ellipse at 50% 120%, rgba(255, 255, 255, 0.65), transparent 60%);
-}
-
-:root.dark .home-aurora__veil {
-  background: radial-gradient(ellipse at 50% 120%, rgba(23, 23, 23, 0.65), transparent 60%);
-}
-
-/* 移动端降低模糊半径，减轻 GPU 负担 */
 @media (max-width: 640px) {
-  .home-aurora__blob {
-    filter: blur(60px);
-    opacity: 0.45;
+  .home-hero .lead {
+    font-size: clamp(0.95rem, 4.3vw, 1.125rem);
+  }
+
+  .home-hero > div {
+    padding-bottom: 12svh;
   }
 }
 

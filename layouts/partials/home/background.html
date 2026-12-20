@@ -1,10 +1,5 @@
 {{ $disableImageOptimization := .Site.Params.disableImageOptimization | default false }}
-<div id="home-vanta" class="home-aurora" aria-hidden="true">
-  <div class="home-aurora__blob home-aurora__blob--1"></div>
-  <div class="home-aurora__blob home-aurora__blob--2"></div>
-  <div class="home-aurora__blob home-aurora__blob--3"></div>
-  <div class="home-aurora__veil"></div>
-</div>
+<canvas id="home-lake" aria-hidden="true"></canvas>
 <article class="home-hero prose dark:prose-invert max-w-full">
   <div class="relative flex flex-col items-center justify-center px-1 py-1 text-center">
     {{ with .Site.Params.Author.image }}
@@ -69,9 +64,5 @@
 <section>
   {{ partial "recent-articles/main.html" . }}
 </section>
-{{ $three := resources.Get "js/vendor/three.min.js" | resources.Fingerprint (.Site.Params.fingerprintAlgorithm | default "sha512") }}
-{{ $birds := resources.Get "js/vendor/vanta.birds.min.js" | resources.Fingerprint (.Site.Params.fingerprintAlgorithm | default "sha512") }}
-{{ $vantaInit := resources.Get "js/home-vanta.js" | resources.Minify | resources.Fingerprint (.Site.Params.fingerprintAlgorithm | default "sha512") }}
-<script defer src="{{ $three.RelPermalink }}" integrity="{{ $three.Data.Integrity }}"></script>
-<script defer src="{{ $birds.RelPermalink }}" integrity="{{ $birds.Data.Integrity }}"></script>
-<script defer src="{{ $vantaInit.RelPermalink }}" integrity="{{ $vantaInit.Data.Integrity }}"></script>
+{{ $lake := resources.Get "js/home-lake.js" | resources.Minify | resources.Fingerprint (.Site.Params.fingerprintAlgorithm | default "sha512") }}
+<script defer src="{{ $lake.RelPermalink }}" integrity="{{ $lake.Data.Integrity }}"></script>
